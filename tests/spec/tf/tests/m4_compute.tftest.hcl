@@ -33,7 +33,7 @@ run "cost_safe_defaults" {
   }
   assert {
     condition     = aws_ecs_task_definition.worker.cpu == "256" && aws_ecs_task_definition.worker.memory == "512"
-    error_message = "smallest Fargate size (0.25 vCPU / 0.5 GB), as costed in CLAUDE.md"
+    error_message = "smallest Fargate size (0.25 vCPU / 0.5 GB), to keep costs low"
   }
   assert {
     condition     = aws_ecs_service.worker.launch_type == "FARGATE" && contains(aws_ecs_task_definition.worker.requires_compatibilities, "FARGATE")
@@ -55,7 +55,7 @@ run "network_has_no_inbound_and_no_nat" {
 
   assert {
     condition     = one(aws_ecs_service.worker.network_configuration).assign_public_ip
-    error_message = "public subnet + public IP instead of a NAT gateway (cost decision in CLAUDE.md)"
+    error_message = "public subnet + public IP instead of a NAT gateway (cost decision: NAT gateways bill hourly)"
   }
   assert {
     condition     = length(aws_security_group.worker.ingress) == 0

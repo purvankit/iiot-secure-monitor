@@ -63,7 +63,7 @@ def test_tests_and_secrets_not_copied_into_image(image):
 
 
 def test_fails_fast_without_region(image):
-    # No silent fallback to a profile/default region (CLAUDE.md: never rely on the default).
+    # No silent fallback to a profile/default region: never rely on the default.
     r = run("docker", "run", "--rm", TAG, check=False)
     assert r.returncode != 0 and "AWS_REGION" in (r.stdout + r.stderr)
 

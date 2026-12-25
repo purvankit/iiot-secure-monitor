@@ -81,7 +81,7 @@ def test_readme_has_iec_62443_mapping_table():
 
 
 def test_readme_makes_no_unmeasured_accuracy_claims():
-    # CLAUDE.md: only numbers actually measured. A blanket "100%"/"accuracy" claim from a
+    # Only numbers actually measured. A blanket "100%"/"accuracy" claim from a
     # one-run demo is exactly what not to write.
     text = (ROOT / "README.md").read_text().lower()
     assert "100%" not in text and "accuracy" not in text

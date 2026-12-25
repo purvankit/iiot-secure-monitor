@@ -1,4 +1,4 @@
-"""Repo-wide guardrails: CLAUDE.md's cost, region, secret and least-privilege rules as tests.
+"""Repo-wide guardrails: the project's cost, region, secret and least-privilege rules as tests.
 
 They scan every Terraform file, so they also cover modules that don't exist yet (M4, M5).
 An intentional exception must be marked on the offending line or the line above with
@@ -54,7 +54,7 @@ def test_block_finder_handles_one_and_two_label_blocks(tmp_path):
     assert [n for _, n, _ in blocks("variable", "log_retention_days")], "real infra var missed"
 
 
-# ---------------------------------------------------------------- cost (CLAUDE.md §7)
+# ---------------------------------------------------------------- cost
 
 FORBIDDEN = {
     "aws_nat_gateway": "NAT gateways bill hourly; use a public subnet (VPC endpoints in prod)",

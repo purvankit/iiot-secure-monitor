@@ -69,7 +69,7 @@ def test_r2_out_of_range_value():
 
 
 def test_r2_impossible_rate_of_change():
-    # The CLAUDE.md example: frequency jumping 5 Hz in 100 ms (here within the range,
+    # The example from the project brief: frequency jumping 5 Hz in 100 ms (here within the range,
     # so only the rate rule can catch it: 50.0 -> 50.9 in 100 ms = 9 Hz/s).
     d = det()
     assert d.check(tel(seq=1, ts=T0)) == []
